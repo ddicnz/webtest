@@ -1,6 +1,47 @@
 /** 成功案例数据源；列表页按 date 降序展示请使用 casesListByDateDesc */
 export const casesList = [
   {
+    id: 275,
+    title: '主厨更换雇主VOC获批',
+    summary: '客户工作签证的条件变更申请获批，获准为指定雇主在奥克兰从事 Chinese Chef 工作，签证有效期至 2029 年 3 月 17 日。',
+    date: '2026年11月30日',
+    image: '/pic/case/113001.jpg',
+    images: ['/pic/case/113001.jpg'],
+    fullContent: `主厨更换雇主VOC获批
+
+客户的 Variation of Conditions 申请获批，完成更换雇主所需的工作签证条件变更。
+
+【案例要点（以个人批签函为准）】
+批准及生效日期：2026 年 11 月 30 日
+获准职位及地点：Chinese Chef，Auckland
+签证有效期至：2029 年 3 月 17 日
+工作时间：每周至少 30 小时
+旅行条件：允许多次入境
+
+具体雇主及其他工作条件以个人批签函为准。`,
+  },
+  {
+    id: 274,
+    title: '5年多次往返旅游签证获批',
+    summary: '客户获批 General Visitor Visa，可多次入境，最后入境日期为 2031 年 11 月 27 日，每次入境可停留最多 3 个月。',
+    date: '2026年11月27日',
+    image: '/pic/case/112701.jpg',
+    images: ['/pic/case/112701.jpg'],
+    fullContent: `5年多次往返旅游签证获批
+
+客户的 New Zealand Visitor Visa - General 申请获批。
+
+【案例要点（以个人批签函为准）】
+批准及生效日期：2026 年 11 月 27 日
+最后可旅行并再次入境日期：2031 年 11 月 27 日
+旅行条件：允许多次入境
+每次入境停留期限：最多 3 个月
+工作条件：不得在新西兰就业；函件允许为海外雇主或客户远程工作
+学习条件：每 12 个月内在新西兰学习不得超过 3 个月
+
+具体入境、停留及其他条件以个人批签函为准。`,
+  },
+  {
     id: 273,
     title: '雇主认证获批',
     summary: '雇主的 Employer Accreditation 申请获批，可使用该认证支持后续岗位审核及工作签证申请。',
