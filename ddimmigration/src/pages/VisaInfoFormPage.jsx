@@ -117,6 +117,7 @@ const initialData = {
     underInvestigation: '',
     deported: '',
     visaDeclinedOutsideNz: '',
+    visaDeclinedReason: '',
     livedFiveYears: '',
     submittedPoliceCert: '',
     policeCertWithin24Months: '',
@@ -242,6 +243,7 @@ const reviewQuestionGroups = [
       { key: 'underInvestigation', label: '您目前是否正在接受调查、被通缉、被传唤问话，或在任何国家（包括新西兰）面临指控？' },
       { key: 'deported', label: '您是否曾在任何国家被驱逐、遣返、拒绝入境或被要求离境？' },
       { key: 'visaDeclinedOutsideNz', label: '您是否曾被除新西兰以外的任何国家拒发签证或许可？' },
+      { key: 'visaDeclinedReason', label: '拒签具体情况（国家、时间、签证类型及原因）', multiline: true },
       { key: 'livedFiveYears', label: '自17岁起，您是否曾在其他任何国家连续居住5年或以上？' },
       { key: 'submittedPoliceCert', label: '您是否在之前的新西兰签证申请中提交过该国的无犯罪证明？' },
       { key: 'policeCertWithin24Months', label: '该无犯罪证明是否是在过去24个月内签发的？' },
@@ -284,7 +286,7 @@ function Field({ label, value, onChange, type = 'text', placeholder, textarea })
   )
 }
 
-function ChoiceField({ label, value, options, onChange }) {
+function ChoiceField({ label, value, options, onChange, children }) {
   return (
     <div className="visa-choice-field">
       <p>{label}</p>
@@ -300,6 +302,7 @@ function ChoiceField({ label, value, options, onChange }) {
           </button>
         ))}
       </div>
+      {children && <div className="visa-choice-detail">{children}</div>}
     </div>
   )
 }
@@ -341,9 +344,9 @@ function Repeater({ title, note, noteHighlight, items, onAdd, onRemove, renderIt
   )
 }
 
-function SummaryRow({ label, value }) {
+function SummaryRow({ label, value, multiline = false }) {
   return (
-    <div className="visa-summary-row">
+    <div className={`visa-summary-row${multiline ? ' visa-summary-row--multiline' : ''}`}>
       <span>{label}</span>
       <strong>{value || '未填写'}</strong>
     </div>
@@ -940,7 +943,17 @@ function VisaInfoFormPage({ portalUserSub = '', portalUserEmail = '' }) {
                 <ChoiceField label="您是否曾因任何罪行被定罪，包括任何交通违法行为？" value={formData.character.convicted} options={yesNoOptions} onChange={(value) => updateGroup('character', 'convicted', value)} />
                 <ChoiceField label="您目前是否正在接受调查、被通缉、被传唤问话，或在任何国家面临指控？" value={formData.character.underInvestigation} options={yesNoOptions} onChange={(value) => updateGroup('character', 'underInvestigation', value)} />
                 <ChoiceField label="您是否曾在任何国家被驱逐、遣返、拒绝入境或被要求离境？" value={formData.character.deported} options={yesNoOptions} onChange={(value) => updateGroup('character', 'deported', value)} />
-                <ChoiceField label="您是否曾被除新西兰以外的任何国家拒发签证或许可？" value={formData.character.visaDeclinedOutsideNz} options={yesNoOptions} onChange={(value) => updateGroup('character', 'visaDeclinedOutsideNz', value)} />
+                <ChoiceField label="您是否曾被除新西兰以外的任何国家拒发签证或许可？" value={formData.character.visaDeclinedOutsideNz} options={yesNoOptions} onChange={(value) => updateGroup('character', 'visaDeclinedOutsideNz', value)}>
+                  {formData.character.visaDeclinedOutsideNz === '是' && (
+                    <Field
+                      label="拒签具体情况（国家、时间、签证类型及原因）"
+                      value={formData.character.visaDeclinedReason || ''}
+                      onChange={(value) => updateGroup('character', 'visaDeclinedReason', value)}
+                      placeholder="请填写拒签国家、时间、签证类型及具体原因；如有多次拒签，请分别说明。"
+                      textarea
+                    />
+                  )}
+                </ChoiceField>
                 <ChoiceField label="自17岁起，是否曾在其他任何国家连续居住5年或以上？" value={formData.character.livedFiveYears} options={yesNoOptions} onChange={(value) => updateGroup('character', 'livedFiveYears', value)} />
                 <ChoiceField label="是否在之前的新西兰签证申请中提交过该国无犯罪证明？" value={formData.character.submittedPoliceCert} options={yesNoOptions} onChange={(value) => updateGroup('character', 'submittedPoliceCert', value)} />
                 <ChoiceField label="该无犯罪证明是否在过去24个月内签发？" value={formData.character.policeCertWithin24Months} options={yesNoOptions} onChange={(value) => updateGroup('character', 'policeCertWithin24Months', value)} />
@@ -1043,6 +1056,7 @@ function VisaInfoFormPage({ portalUserSub = '', portalUserEmail = '' }) {
                           key={`${questionGroup.group}.${item.key}`}
                           label={item.label}
                           value={formData[questionGroup.group][item.key]}
+                          multiline={item.multiline}
                         />
                       ))}
                     </div>

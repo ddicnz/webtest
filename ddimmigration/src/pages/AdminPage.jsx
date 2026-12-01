@@ -432,6 +432,7 @@ const visaReviewQuestionGroups = [
       { key: 'underInvestigation', label: '您目前是否正在接受调查、被通缉、被传唤问话，或在任何国家（包括新西兰）面临指控？' },
       { key: 'deported', label: '您是否曾在任何国家被驱逐、遣返、拒绝入境或被要求离境？' },
       { key: 'visaDeclinedOutsideNz', label: '您是否曾被除新西兰以外的任何国家拒发签证或许可？' },
+      { key: 'visaDeclinedReason', label: '拒签具体情况（国家、时间、签证类型及原因）', multiline: true },
       { key: 'livedFiveYears', label: '自17岁起，您是否曾在其他任何国家连续居住5年或以上？' },
       { key: 'submittedPoliceCert', label: '您是否在之前的新西兰签证申请中提交过该国的无犯罪证明？' },
       { key: 'policeCertWithin24Months', label: '该无犯罪证明是否是在过去24个月内签发的？' },
@@ -470,13 +471,13 @@ function AdminVisaEditInput({ value, onChange, textarea = false }) {
   )
 }
 
-function AdminVisaSummaryRow({ label, value, isEditing, onChange }) {
+function AdminVisaSummaryRow({ label, value, isEditing, onChange, multiline = false }) {
   return (
-    <div className="visa-summary-row">
+    <div className={`visa-summary-row${multiline ? ' visa-summary-row--multiline' : ''}`}>
       <span>{label}</span>
       <strong>
         {isEditing ? (
-          <AdminVisaEditInput value={value} onChange={onChange} textarea={String(value || '').length > 36} />
+          <AdminVisaEditInput value={value} onChange={onChange} textarea={multiline || String(value || '').length > 36} />
         ) : (
           value || '未填写'
         )}
@@ -623,6 +624,7 @@ function AdminVisaFormPreview({ formData = {}, isEditing, onFieldChange, onListC
                 key={`${questionGroup.group}.${question.key}`}
                 label={question.label}
                 value={formData[questionGroup.group]?.[question.key]}
+                multiline={question.multiline}
                 isEditing={isEditing}
                 onChange={(value) => onFieldChange(questionGroup.group, question.key, value)}
               />

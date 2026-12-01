@@ -4107,6 +4107,10 @@ html[lang="en-NZ"] .home-business-card-label {
   margin-top: 10px;
 }
 
+.visa-choice-detail {
+  margin-top: 14px;
+}
+
 .visa-choice {
   min-width: 72px;
   padding: 8px 12px;
@@ -4420,6 +4424,10 @@ html[lang="en-NZ"] .home-business-card-label {
 .visa-summary-row strong {
   color: #17212b;
   font-weight: 600;
+}
+
+.visa-summary-row--multiline strong {
+  white-space: pre-wrap;
 }
 
 .visa-print-section table {
