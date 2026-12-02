@@ -5,6 +5,7 @@ const JOB_LEVEL4_PREFIX = ['岗位等级：4级', '英语要求：雅思 4.0 或
 const JOB_LEVEL2_PREFIX = ['岗位等级：2级', '不需要英语']
 
 function normalizeJob(job) {
+  if (job.referenceOnly) return job
   const defaultPrefix = job.skillLevel === 2 ? JOB_LEVEL2_PREFIX : job.skillLevel === 4 ? JOB_LEVEL4_PREFIX : JOB_LEVEL3_PREFIX
   const prefix = job.englishRequirement ? [defaultPrefix[0], job.englishRequirement] : defaultPrefix
   return { ...job, requirements: [...prefix, ...job.requirements] }
@@ -82,6 +83,7 @@ function getEnglishPay(value = '') {
 }
 
 function getEnglishJob(job) {
+  if (job.referenceOnly) return { ...job, ...job.en }
   const title = englishJobTitles[job.title] || 'Job Opportunity'
   return {
     ...job,
@@ -98,6 +100,44 @@ function getEnglishJob(job) {
   }
 }
 
+const popularReferenceJobs = [
+  { id: 1012, title: '蛋糕裱花师', titleEn: 'Cake Decorator', pay: 27, hours: 40, location: '奥克兰、基督城', locationEn: 'Auckland / Christchurch' },
+  { id: 1013, title: '电工助理', titleEn: 'Electrical Assistant', pay: 28, hours: 40 },
+  { id: 1014, title: '空调安装工', titleEn: 'Air Conditioning Installer', pay: 30, hours: 45, noEnglish: true },
+  { id: 1015, title: '面包店杂工', titleEn: 'Bakery Assistant', pay: 25, hours: 40, location: '奥克兰、基督城', locationEn: 'Auckland / Christchurch' },
+  { id: 1016, title: '面包师', titleEn: 'Baker', pay: 27, hours: 40, location: '奥克兰、基督城', locationEn: 'Auckland / Christchurch' },
+  { id: 1017, title: '水管工', titleEn: 'Plumber', pay: 28, hours: 40 },
+  { id: 1018, title: '石膏板学徒', titleEn: 'Plasterboard Apprentice', pay: 27, hours: 40, location: '奥克兰', locationEn: 'Auckland', apprentice: true },
+  { id: 1019, title: '木工学徒', titleEn: 'Carpentry Apprentice', pay: 27, hours: 40, location: '奥克兰', locationEn: 'Auckland', apprentice: true },
+].map((role) => ({
+  id: role.id,
+  title: role.title,
+  referenceOnly: true,
+  requirements: [
+    role.noEnglish ? '英语要求：无英语要求' : '英语要求：PTE 29',
+    ...(role.apprentice ? ['建筑相关本科学历，新人可培训'] : []),
+    `每周至少 ${role.hours} 小时`,
+    ...(role.location ? [`工作地点：${role.location}`] : []),
+  ],
+  salary: `${role.pay} 纽币/小时起`,
+  visa: '类别及期限需评估',
+  living: '待确认',
+  leave: '4 周年假，10 天病假',
+  en: {
+    title: role.titleEn,
+    requirements: [
+      role.noEnglish ? 'English requirement: none.' : 'English requirement: PTE 29.',
+      ...(role.apprentice ? ['Construction-related bachelor degree; training available for beginners.'] : []),
+      `At least ${role.hours} hours per week.`,
+      ...(role.locationEn ? [`Location: ${role.locationEn}.`] : []),
+    ],
+    salary: `From NZD ${role.pay} per hour.`,
+    visa: 'Category and duration subject to assessment.',
+    living: 'To be confirmed.',
+    leave: '4 weeks of annual leave and 10 sick days.',
+  },
+}))
+
 function JobsPage({ language = 'zh' }) {
   const [selectedCategory, setSelectedCategory] = useState('urgent')
   const isEnglish = language === 'en'
@@ -113,6 +153,7 @@ function JobsPage({ language = 'zh' }) {
 
   const jobsByCategory = {
     urgent: [
+      ...popularReferenceJobs,
       {
         id: 1004,
         title: '汽修钣金喷漆',
@@ -888,9 +929,9 @@ function JobsPage({ language = 'zh' }) {
                 </ul>
                 <div className="job-benefits">
                   <p><strong>{isEnglish ? 'Pay: ' : '薪资：'}</strong>{job.salary}</p>
-                  <p><strong>{isEnglish ? 'Visa: ' : '工签：'}</strong>{job.visa}</p>
-                  <p><strong>{isEnglish ? 'Meals and accommodation: ' : '食宿：'}</strong>{job.living}</p>
-                  <p><strong>{isEnglish ? 'Leave: ' : '年假：'}</strong>{job.leave}</p>
+                  <p><strong>{isEnglish ? 'Visa: ' : '工签：'}</strong>{isEnglish ? job.visa : 'AEWV 5年工签'}</p>
+                  <p><strong>{isEnglish ? 'Meals and accommodation: ' : '食宿：'}</strong>{isEnglish ? job.living : '吃住自理'}</p>
+                  <p><strong>{isEnglish ? 'Leave: ' : '年假：'}</strong>{isEnglish ? job.leave : '做满 1 年有 4 周带薪年假，10天带薪病假'}</p>
                   <p><strong>{isEnglish ? 'Family visas: ' : '福利：'}</strong>{isEnglish ? 'Options for partners and children depend on the role, pay and current immigration settings.' : '可以担保配偶 open 工签、18 周岁以下孩子公立学校免费学签'}</p>
                 </div>
                 <p className="job-contact">
