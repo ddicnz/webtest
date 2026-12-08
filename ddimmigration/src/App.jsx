@@ -311,7 +311,7 @@ function App() {
         <div className="top-bar-inner">
           <div className="top-bar-contact">
             <span className="top-bar-contact-item">{isEnglish ? 'Phone: +64-027-7223339' : '电话：+64-027-7223339'}</span>
-            <span className="top-bar-contact-item">{isEnglish ? 'Email: ddicnz@gmail.com' : '邮箱：ddicnz@gmail.com'}</span>
+            <span className="top-bar-contact-item">{isEnglish ? 'Email: dd.icnz@gmail.com' : '邮箱：dd.icnz@gmail.com'}</span>
             <span className="top-bar-contact-item">{isEnglish ? 'Hours: Mon - Fri 9:00 - 17:00' : '工作时间：Mon - Fri 9:00 - 17:00'}</span>
           </div>
           <Link to={languageSwitchPath} className="top-bar-language-switch">
