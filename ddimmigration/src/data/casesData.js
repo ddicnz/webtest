@@ -1,6 +1,93 @@
 /** 成功案例数据源；列表页按 date 降序展示请使用 casesListByDateDesc */
 export const casesList = [
   {
+    id: 279,
+    title: '橱柜木工Job Check获批',
+    summary: '橱柜制作及安装岗位审核获批，批准 2 个岗位，工作地点为 Bay of Plenty，职业代码为 394111 Cabinetmaker（技能等级 3）。',
+    date: '2026年12月8日',
+    image: '/pic/case/120802.jpg',
+    images: ['/pic/case/120802.jpg'],
+    fullContent: `橱柜木工Job Check获批
+
+雇主的 Cabinetmaker and Installer 岗位审核申请获得批准。
+
+【案例要点（以批准函为准）】
+批准日期：2026 年 12 月 8 日
+申请类型：Job Check
+职位：Cabinetmaker and Installer
+职业代码：394111 Cabinetmaker（技能等级 3）
+批准岗位数量：2 个
+工作地点：Bay of Plenty
+对应签证类别：Accredited Employer Work Visa（AEWV）
+
+岗位审核获批不等同于个人工作签证获批，个人仍需另行递交申请并满足相关条件。`,
+  },
+  {
+    id: 278,
+    title: 'AUT商科本科有条件录取',
+    summary: '学生获得奥克兰理工大学 Bachelor of Business 有条件录取，预计于 2027 年 2 月 22 日开学，学制 3 年，仍需满足录取函列明的条件。',
+    date: '2026年12月7日',
+    image: '/pic/case/120801.jpg',
+    images: ['/pic/case/120801.jpg'],
+    fullContent: `AUT商科本科有条件录取
+
+学生获得 Auckland University of Technology（奥克兰理工大学）Bachelor of Business 有条件录取。
+
+【案例要点（以录取函为准）】
+函件日期：2026 年 12 月 7 日
+课程：Bachelor of Business
+预计开学日期：2027 年 2 月 22 日
+预计学制：3 年
+校区：City Campus
+录取条件：提供正式高中成绩及毕业证明；达到函件列明的英语要求。
+函件列明的英语要求：Academic IELTS 总分 6.0、单项不低于 5.5，或认可的同等成绩。
+
+此函为有条件录取，并非无条件正式录取或学生签证批准。具体条件以学校函件为准。`,
+  },
+  {
+    id: 277,
+    title: '主厨更换雇主VOC获批',
+    summary: '客户工作签证条件变更申请获批，获准为指定雇主在奥克兰从事 Chinese Cuisine Chef 工作，签证有效期至 2028 年 4 月 25 日。',
+    date: '2026年12月7日',
+    image: '/pic/case/120702.jpg',
+    images: ['/pic/case/120702.jpg'],
+    fullContent: `主厨更换雇主VOC获批
+
+客户的 Variation of Conditions 申请获批，完成更换雇主所需的工作签证条件变更。
+
+【案例要点（以个人批签函为准）】
+批准及生效日期：2026 年 12 月 7 日
+获准职位及地点：Chinese Cuisine Chef，Auckland
+签证有效期至：2028 年 4 月 25 日
+工作时间：每周至少 30 小时
+旅行条件：允许多次入境
+
+具体雇主及其他工作条件以个人批签函为准。`,
+  },
+  {
+    id: 276,
+    title: '木工Job Check获批',
+    summary: '木工岗位审核获批，批准 1 个岗位，工作地点为 Bay of Plenty，职业代码为 331212 Carpenter（技能等级 3）。',
+    date: '2026年12月4日',
+    image: '/pic/case/120701.jpg',
+    images: ['/pic/case/120701.jpg'],
+    fullContent: `木工Job Check获批
+
+雇主的 Carpenter 岗位审核申请获得批准。
+
+【案例要点（以批准函为准）】
+批准日期：2026 年 12 月 4 日
+申请类型：Job Check
+职位：Carpenter
+职业代码：331212 Carpenter（技能等级 3）
+批准岗位数量：1 个
+工作地点：Bay of Plenty
+对应签证类别：Accredited Employer Work Visa（AEWV）
+岗位审核有效期至：2027 年 6 月 4 日
+
+岗位审核获批不等同于个人工作签证获批，个人仍需另行递交申请并满足相关条件。`,
+  },
+  {
     id: 275,
     title: '主厨更换雇主VOC获批',
     summary: '客户工作签证的条件变更申请获批，获准为指定雇主在奥克兰从事 Chinese Chef 工作，签证有效期至 2029 年 3 月 17 日。',
