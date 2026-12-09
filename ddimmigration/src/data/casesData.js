@@ -1,6 +1,48 @@
 /** 成功案例数据源；列表页按 date 降序展示请使用 casesListByDateDesc */
 export const casesList = [
   {
+    id: 281,
+    title: '主厨Job Check获批',
+    summary: '中餐主厨岗位审核获批，批准 2 个岗位，工作地点为奥克兰，职业代码为 351311 Chef（技能等级 2）。',
+    date: '2026年12月9日',
+    image: '/pic/case/120901.jpg',
+    images: ['/pic/case/120901.jpg'],
+    fullContent: `主厨Job Check获批
+
+雇主的 Chinese Cuisine Chef 岗位审核申请获得批准。
+
+【案例要点（以批准函为准）】
+批准日期：2026 年 12 月 9 日
+申请类型：Job Check
+职位：Chinese Cuisine Chef
+职业代码：351311 Chef（技能等级 2）
+批准岗位数量：2 个
+工作地点：Auckland
+对应签证类别：Accredited Employer Work Visa（AEWV）
+岗位审核有效期至：2027 年 6 月 9 日
+
+岗位审核获批不等同于个人工作签证获批，个人仍需另行递交申请并满足相关条件。`,
+  },
+  {
+    id: 280,
+    title: '主厨更换雇主VOC获批',
+    summary: '客户工作签证条件变更申请获批，获准为指定雇主在奥克兰从事 Chinese Cuisine Chef 工作，签证有效期至 2028 年 4 月 6 日。',
+    date: '2026年12月7日',
+    image: '/pic/case/120803.jpg',
+    images: ['/pic/case/120803.jpg'],
+    fullContent: `主厨更换雇主VOC获批
+
+客户的 Variation of Conditions 申请获批，完成更换雇主所需的工作签证条件变更。
+
+【案例要点（以个人批签函为准）】
+批准及生效日期：2026 年 12 月 7 日
+获准职位及地点：Chinese Cuisine Chef，Auckland
+签证有效期至：2028 年 4 月 6 日
+旅行条件：允许多次入境
+
+具体雇主及其他工作条件以个人批签函为准。`,
+  },
+  {
     id: 279,
     title: '橱柜木工Job Check获批',
     summary: '橱柜制作及安装岗位审核获批，批准 2 个岗位，工作地点为 Bay of Plenty，职业代码为 394111 Cabinetmaker（技能等级 3）。',
