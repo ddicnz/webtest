@@ -4648,6 +4648,41 @@ html[lang="en-NZ"] .home-business-card-label {
   }
 }
 
+.home-customer-service {
+  position: fixed;
+  right: 22px;
+  bottom: calc(24px + env(safe-area-inset-bottom, 0px));
+  z-index: 180;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 16px;
+  border-radius: 999px;
+  background: #087f45;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: none;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.22);
+}
+
+.home-customer-service:hover {
+  background: #066536;
+  color: #fff;
+}
+
+.home-customer-service:focus-visible {
+  outline: 3px solid #087f45;
+  outline-offset: 4px;
+}
+
+@media (max-width: 768px) {
+  .home-customer-service {
+    right: 14px;
+  }
+}
+
 .page-back-to-top-btn {
   position: fixed;
   right: 22px;

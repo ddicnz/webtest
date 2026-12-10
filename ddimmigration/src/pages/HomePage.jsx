@@ -4,6 +4,7 @@ const homeCopy = {
   zh: {
     primaryCta: '开启您的新西兰之路',
     assessmentCta: '免费评估',
+    customerService: '微信客服',
     scrollHint: '滑动查看更多',
     businessTitle: '核心业务',
     businessAria: '核心业务分类',
@@ -21,6 +22,7 @@ const homeCopy = {
   en: {
     primaryCta: 'Start Your New Zealand Journey',
     assessmentCta: 'Free Assessment',
+    customerService: 'WeChat Support',
     scrollHint: 'Scroll to explore',
     businessTitle: 'Our Services',
     businessAria: 'Immigration and education services',
@@ -110,6 +112,19 @@ function HomePage({ language = 'zh' }) {
           </div>
         </section>
       </main>
+      <a
+        className="home-customer-service"
+        href="https://work.weixin.qq.com/kfid/kfc305f22787d56721e"
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label={copy.customerService}
+      >
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+          <path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5 9.4 9.4 0 0 1-4-.9L3 21l1.9-5.5a9.4 9.4 0 0 1-.9-4A8.5 8.5 0 0 1 12.5 3a8.5 8.5 0 0 1 8.5 8.5Z" />
+          <path d="M8 11.5h.01M12.5 11.5h.01M17 11.5h.01" />
+        </svg>
+        <span>{copy.customerService}</span>
+      </a>
     </>
   )
 }
